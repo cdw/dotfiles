@@ -226,7 +226,7 @@ Plug 'plasticboy/vim-markdown', { 'for': 'markdown'}
   let g:vim_markdown_conceal_code_blocks = 0
   autocmd FileType markdown setlocal linebreak
 if has("macunix")
-    nnoremap <leader>m :silent !open -a Marked\ 2.app '%:p'<cr>
+    nnoremap <leader>m :silent !open -a Marked.app '%:p'<cr>
 endif
 
 " OpenSCAD

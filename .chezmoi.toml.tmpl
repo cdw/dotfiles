@@ -8,6 +8,10 @@
 {{-     $hobby_linux = promptBoolOnce . "hobby_linux" "Hobby Linux desktop (DWM etc.)" -}}
 {{-   end -}}
 {{- end -}}
+{{- $mdm := false -}}
+{{- if and (eq .chezmoi.os "darwin") (lookPath "profiles") -}}
+{{-   $mdm = contains "MDM enrollment: Yes" (output "profiles" "status" "-type" "enrollment") -}}
+{{- end -}}
 {{- $email := promptStringOnce . "email" "Git email address" -}}
 encryption = "age"
 
@@ -18,4 +22,5 @@ encryption = "age"
 [data]
     minimal = {{ $minimal }}
     hobby_linux = {{ $hobby_linux }}
+    mdm = {{ $mdm }}
     email = {{ $email | quote }}

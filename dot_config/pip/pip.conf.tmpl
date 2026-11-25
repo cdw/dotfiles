@@ -1,0 +1,6 @@
+[global]
+{{- if get . "mdm" }}
+index-url = https://packagefeedproxy.microsoft.io/pypi/simple
+{{- else }}
+index-url = https://pypi.org/simple
+{{- end }}

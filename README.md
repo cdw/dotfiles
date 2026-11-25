@@ -63,4 +63,3 @@ Machine-specific configs that shouldn't be committed live in unmanaged local fil
 - `~/.bash_local`
 - `~/.vimrc.local`
 - `~/.tmux.conf.local`
-- `~/.gitconfig.local`

@@ -1,6 +1,6 @@
 # ~/.gitconfig
 # Managed by chezmoi — do not edit directly
-# Machine-specific overrides (credentials, work config) go in ~/.gitconfig.local
+# Work machine settings are gated on .work_machine (MDM-enrolled) below
 
 [user]
     name = David Williams
@@ -29,18 +29,17 @@
     prompt = false
     keepBackup = true
 
-[include]
-    # Machine-specific overrides: credentials, work remotes, GCM config
-    #
-    # Recommended ~/.gitconfig.local for work (ADO) machines:
-    #
-    # [credential]
-    #     helper =                                             # clears osxkeychain so GCM is sole helper
-    #     helper = /usr/local/share/gcm-core/git-credential-manager
-    #     credentialStore = keychain                           # macOS Keychain; use secretservice on Linux
-    #     azreposCredentialType = oauth                        # OAuth device flow, avoids manual PAT management
-    # [credential "https://dev.azure.com"]
-    #     useHttpPath = true                                   # per-org credentials; critical for multi-org ADO
-    #
-    # If auth seems broken: git credential reject <url> to clear stale Keychain entry, then re-fetch
-    path = ~/.gitconfig.local
+{{- if get . "work_machine" }}
+
+[credential]
+    # Work (MDM) machines: GCM is the only helper; empty line clears osxkeychain
+    helper =
+    helper = /usr/local/share/gcm-core/git-credential-manager
+    credentialStore = keychain                  # use secretservice on Linux
+    azreposCredentialType = oauth               # OAuth device flow, no PAT management
+
+[credential "https://dev.azure.com"]
+    useHttpPath = true                          # per-org credentials; needed for multi-org ADO
+
+# If auth seems broken: git credential reject <url> to clear the stale Keychain entry, then re-fetch
+{{- end }}

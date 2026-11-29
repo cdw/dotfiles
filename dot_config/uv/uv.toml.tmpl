@@ -1,0 +1,4 @@
+{{- if get . "work_machine" -}}
+# Work machines: uv resolves packages through the corp feed proxy
+index-url = "https://packagefeedproxy.microsoft.io/pypi/simple"
+{{ end -}}

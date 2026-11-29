@@ -48,9 +48,55 @@ fortune 30% ~/.config/fortune/oblique_ed4 \
         10% ~/.config/fortune/laws
 
 {{ end -}}
-# Python scratch environment — activate with: bench
-alias bench='source ~/.venv/bin/activate'
-alias benchwipe='rm -rf ~/.venv && uv venv ~/.venv'
+{{ if not .minimal -}}
+# ── Bench: scratch Python env in ~/.venv (built with uv) ─────────────────────
+#   bench          activate it (deactivate to leave)
+#   jlab / jnb     JupyterLab / Jupyter Notebook, no activation needed
+#   bench-py PKG   install packages into it{{ if get . "work_machine" }} via the corp feed{{ end }}
+#   new bench:     uv venv ~/.venv && bench-py ipython jupyterlab pandas matplotlib
+alias bench='. ~/.venv/bin/activate'
+alias jlab='~/.venv/bin/jupyter lab'
+alias jnb='~/.venv/bin/jupyter notebook'
+
+{{ if get . "work_machine" -}}
+# artifacts-keyring doesn't work on this Mac, so use a short-lived az CLI token.
+bench-py() {
+  local token
+  token=$(az account get-access-token \
+    --resource 499b84ac-1321-427f-aa17-267ca6975798 \
+    --tenant 72f988bf-86f1-41af-91ab-2d7cd011db47 \
+    --query accessToken -o tsv) || return 1
+  UV_INDEX_CORP_USERNAME="" UV_INDEX_CORP_PASSWORD="$token" \
+    uv pip install --python ~/.venv/bin/python \
+    --index "corp=https://packagefeedproxy.microsoft.io/pypi/simple" \
+    "$@"
+}
+{{- else -}}
+bench-py() { uv pip install --python ~/.venv/bin/python "$@"; }
+{{- end }}
+
+# Reminder when a bench tool isn't found because bench isn't active
+_bench_hint() {
+  case "$1" in
+    python|ipython|jupyter|jupyter-lab)
+      if [ -d ~/.venv ]; then
+        printf '%s: not found. The bench env is not active; run: bench   (or jlab / jnb)\n' "$1" >&2
+      else
+        printf '%s: not found, and there is no bench env yet. Create it: uv venv ~/.venv\n' "$1" >&2
+      fi ;;
+    *)
+      if [ -n "$ZSH_VERSION" ]; then
+        printf 'zsh: command not found: %s\n' "$1" >&2
+      else
+        printf 'bash: %s: command not found\n' "$1" >&2
+      fi ;;
+  esac
+  return 127
+}
+command_not_found_handler() { _bench_hint "$@"; }  # zsh
+command_not_found_handle()  { _bench_hint "$@"; }  # bash
+
+{{ end -}}
 
 # Local overrides
 [ -f ~/.profile_local ] && . ~/.profile_local

@@ -43,3 +43,8 @@
 
 # If auth seems broken: git credential reject <url> to clear the stale Keychain entry, then re-fetch
 {{- end }}
+
+# The dotfiles repo is personal: commit using personal email on every
+# machine, including work machines whose default email is the work one.
+[includeIf "gitdir:~/.local/share/chezmoi/"]
+    path = ~/.config/git/personal.gitconfig

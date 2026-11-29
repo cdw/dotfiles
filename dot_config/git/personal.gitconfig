@@ -1,0 +1,5 @@
+# Personal identity, included by ~/.gitconfig for repos that are personal
+# (currently the chezmoi source repo) regardless of the machine's default email.
+[user]
+    name = Dave Williams
+    email = cdave@uw.edu

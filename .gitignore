@@ -1,36 +1,37 @@
 # Ain't nobody want these
 .DS_Store
-tmux/resurrect
-
-# Privacy matters
-aws/
-.ssh
-/term/.gnupg
-/term/.gist
-.pypirc
-
-# These are controlled by plugin managers
-dev/.vim/plugged/
-dev/.vim/black
-term/.tmux/
 
 # These are local
-/dev/.vim/dict.en.add.spl
-/dev/.vim/dict.en.add
-/dev/.vim/session
-/dev/.vim/tags
-/dev/.vim/vimrc #dot version is stored
-/wallpapers
+/wallpapers/
 
-# .config is being more used
-/dev/.config/htop
-/dev/.config/.mono
-/dev/.config/xbuild
-/dev/.config/stetic
-/dev/.config/StardewValley
-/dev/.config/iterm2
-/dev/.config/configstore
-/dev/.config/coc
-/macos/alfred
-dev/.config/aocd
-secrets
+# Privacy matters: secret safety net
+# In folders that hold credentials, git only accepts age-encrypted files
+# (chezmoi names them encrypted_*). A plaintext key or token added there by
+# mistake stays untracked, and `git status` won't offer it for commit.
+# Each block: ignore everything, re-include folders, re-include encrypted files.
+/*dot_ssh/**
+!/*dot_ssh/**/
+!/*dot_ssh/**/encrypted_*
+
+/*dot_secrets/**
+!/*dot_secrets/**/
+!/*dot_secrets/**/encrypted_*
+
+/*dot_gnupg/**
+!/*dot_gnupg/**/
+!/*dot_gnupg/**/encrypted_*
+
+/*dot_aws/**
+!/*dot_aws/**/
+!/*dot_aws/**/encrypted_*
+
+/*dot_kaggle/**
+!/*dot_kaggle/**/
+!/*dot_kaggle/**/encrypted_*
+
+# Single credential files: only the encrypted form may be committed
+/*dot_netrc
+/*dot_pypirc
+/*dot_boto
+/*dot_s3cfg
+/*dot_gist

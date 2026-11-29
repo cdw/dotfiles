@@ -20,6 +20,12 @@ encryption = "age"
     identity = "~/.age/key.txt"
     recipient = "age1kj37pgzf8m6uxe3lzsg6etg9gazglgu5h60gvjxtqcarrfnaussqklnhsj"
 
+[add]
+    # Refuse a plain `chezmoi add` of anything that looks like a secret
+    # (the default only warns, then adds it in plaintext). Use `chezmoi add --encrypt`.
+    # For a false positive, can be ignored by `chezmoi add --secrets=ignore`
+    secrets = "error"
+
 [data]
     minimal = {{ $minimal }}
     hobby_linux = {{ $hobby_linux }}

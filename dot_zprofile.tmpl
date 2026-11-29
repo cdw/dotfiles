@@ -1,0 +1,11 @@
+# ~/.zprofile — zsh login shells
+# Managed by chezmoi — do not edit directly
+{{- if eq .chezmoi.os "darwin" }}
+
+# Homebrew: PATH, MANPATH, etc. (Apple Silicon first, then Intel)
+if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -x /usr/local/bin/brew ]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+fi
+{{- end }}

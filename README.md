@@ -6,7 +6,7 @@ Includes dev tools, macOS setup via Homebrew, weird DWM config for Linux, and mo
 
 ## Setup
 
-1) Install Homebrew
+1) Install Homebrew (macOS only)
 2) Install chezmoi (via brew or from [chezmoi.io/](https://www.chezmoi.io/)).
 3) Get the age private key (Password Safe) and install it:
    ```sh
@@ -17,20 +17,33 @@ Includes dev tools, macOS setup via Homebrew, weird DWM config for Linux, and mo
    ```
 
 4) Bootstrap, cloning repo to `~/.local/share/chezmoi`:
-  ```sh
-  chezmoi init github.com/cdw/dotfiles
-  chezmoi apply
-  ```
+   ```sh
+   chezmoi init github.com/cdw/dotfiles
+   chezmoi apply
+   ```
 
-5) This will generate `~/.config/chezmoi/chezmoi.toml` from the template and prompt for:
+   `init` generates `~/.config/chezmoi/chezmoi.toml` from the template and prompts for:
 
-- Email address — used in `.gitconfig` (asked once, cached)
-- Minimal install? — Linux only; `true` for servers/NAS/SSH/devcontainers, `false` for full installs
-- Hobby Linux desktop? — Linux non-minimal only; `true` for DWM machines
+   - Email address — used in `.gitconfig` (asked once, cached)
+   - Minimal install? — Linux only; `true` for servers/NAS/SSH/devcontainers, `false` for full installs
+   - Hobby Linux desktop? — Linux non-minimal only; `true` for DWM machines
 
-6) Install Homebrew packages (macOS): `brew bundle --global `
-7) Install vim plugins: `vim +PlugInstall +qall`
-8) Install tmux plugins (TPM): `~/.tmux/plugins/tpm/bin/install_plugins`
+   `work_machine` is not asked: it is detected from MDM enrollment (macOS). Re-run
+   `chezmoi init` after a machine enrolls in or leaves MDM.
+
+5) Switch the repo to SSH (the SSH keys are in place now):
+   `chezmoi git -- remote set-url origin git@github.com:cdw/dotfiles.git`
+6) Open a new terminal (so `~/.zprofile` puts Homebrew on PATH), then install packages (macOS): `brew bundle --global`
+7) Install vim plugins:
+   ```sh
+   curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+   vim +PlugInstall +qall
+   ```
+8) Install tmux plugins (TPM):
+   ```sh
+   git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+   ~/.tmux/plugins/tpm/bin/install_plugins
+   ```
 
 ## Ongoing
 
@@ -48,10 +61,11 @@ Includes dev tools, macOS setup via Homebrew, weird DWM config for Linux, and mo
     ```
 - Add a new file: `chezmoi add ~/.config/something`
 - Check what would change: ` chezmoi diff `
-- Update Brewfile after installing new packages:
+- Update Brewfile template after installing new packages:
     ```sh
-    brew bundle dump --global --force
-    chezmoi add ~/.Brewfile
+    chezmoi edit ~/.Brewfile
+    chezmoi apply ~/.Brewfile
+    brew bundle check --global --verbose
     ```
 
 ## Local overrides

@@ -1,9 +1,12 @@
 #!/bin/sh
 # Install UV Python package manager
-# Runs once per machine via chezmoi; updates handled by `uv self update` / topgrade
+# Runs once per Linux machine via chezmoi; updates handled by `uv self update` / topgrade
 # https://docs.astral.sh/uv/getting-started/installation/
 {{ if .minimal -}}
 # Minimal install — skipping UV
+exit 0
+{{ else if eq .chezmoi.os "darwin" -}}
+# macOS gets uv from the Brewfile (brew bundle --global)
 exit 0
 {{ end -}}
 

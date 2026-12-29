@@ -25,13 +25,10 @@
 !/*dot_aws/**/
 !/*dot_aws/**/encrypted_*
 
-/*dot_kaggle/**
-!/*dot_kaggle/**/
-!/*dot_kaggle/**/encrypted_*
-
 # Single credential files: only the encrypted form may be committed
 /*dot_netrc
 /*dot_pypirc
-/*dot_boto
-/*dot_s3cfg
 /*dot_gist
+
+# Personal todos stay local
+TODO.md

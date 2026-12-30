@@ -28,7 +28,6 @@
 # Single credential files: only the encrypted form may be committed
 /*dot_netrc
 /*dot_pypirc
-/*dot_gist
 
 # Personal todos stay local
 TODO.md
